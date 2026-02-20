@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.97 0.005 260);
+  --foreground: oklch(0.15 0.01 260);
+  --card: oklch(0.99 0.002 260 / 0.55);
+  --card-foreground: oklch(0.15 0.01 260);
+  --popover: oklch(0.99 0.002 260 / 0.7);
+  --popover-foreground: oklch(0.15 0.01 260);
+  --primary: oklch(0.18 0.01 260);
+  --primary-foreground: oklch(0.98 0.005 260);
+  --secondary: oklch(0.94 0.008 260 / 0.5);
+  --secondary-foreground: oklch(0.25 0.01 260);
+  --muted: oklch(0.94 0.005 260 / 0.4);
+  --muted-foreground: oklch(0.50 0.01 260);
+  --accent: oklch(0.60 0.16 250);
+  --accent-foreground: oklch(0.99 0.005 260);
+  --destructive: oklch(0.60 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.88 0.01 260 / 0.35);
+  --input: oklch(0.92 0.005 260 / 0.4);
+  --ring: oklch(0.60 0.16 250);
+  --chart-1: oklch(0.60 0.16 250);
+  --chart-2: oklch(0.65 0.14 170);
+  --chart-3: oklch(0.55 0.10 290);
+  --chart-4: oklch(0.75 0.12 80);
+  --chart-5: oklch(0.60 0.22 25);
+  --radius: 1.25rem;
+  --sidebar: oklch(0.97 0.005 260 / 0.6);
+  --sidebar-foreground: oklch(0.15 0.01 260);
+  --sidebar-primary: oklch(0.18 0.01 260);
+  --sidebar-primary-foreground: oklch(0.98 0.005 260);
+  --sidebar-accent: oklch(0.94 0.008 260 / 0.5);
+  --sidebar-accent-foreground: oklch(0.25 0.01 260);
+  --sidebar-border: oklch(0.88 0.01 260 / 0.35);
+  --sidebar-ring: oklch(0.60 0.16 250);
+
+  /* Liquid Glass custom tokens */
+  --glass: oklch(0.99 0.003 260 / 0.45);
+  --glass-border: oklch(1 0 0 / 0.25);
+  --glass-highlight: oklch(1 0 0 / 0.5);
+  --glass-shadow: oklch(0.5 0.02 260 / 0.08);
+  --priority-urgent: oklch(0.62 0.24 25);
+  --priority-high: oklch(0.65 0.20 45);
+  --priority-medium: oklch(0.60 0.16 250);
+  --priority-low: oklch(0.65 0.14 170);
+  --priority-none: oklch(0.55 0.01 260);
+  --mesh-1: oklch(0.94 0.04 250);
+  --mesh-2: oklch(0.96 0.03 200);
+  --mesh-3: oklch(0.95 0.04 310);
+  --mesh-4: oklch(0.97 0.02 150);
+}
+
+.dark {
+  --background: oklch(0.13 0.015 260);
+  --foreground: oklch(0.95 0.005 260);
+  --card: oklch(0.20 0.015 260 / 0.45);
+  --card-foreground: oklch(0.95 0.005 260);
+  --popover: oklch(0.20 0.015 260 / 0.7);
+  --popover-foreground: oklch(0.95 0.005 260);
+  --primary: oklch(0.95 0.005 260);
+  --primary-foreground: oklch(0.15 0.01 260);
+  --secondary: oklch(0.25 0.015 260 / 0.5);
+  --secondary-foreground: oklch(0.90 0.005 260);
+  --muted: oklch(0.25 0.01 260 / 0.4);
+  --muted-foreground: oklch(0.65 0.01 260);
+  --accent: oklch(0.65 0.16 250);
+  --accent-foreground: oklch(0.13 0.015 260);
+  --destructive: oklch(0.55 0.20 25);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.30 0.015 260 / 0.4);
+  --input: oklch(0.25 0.01 260 / 0.5);
+  --ring: oklch(0.65 0.16 250);
+  --chart-1: oklch(0.65 0.16 250);
+  --chart-2: oklch(0.70 0.14 170);
+  --chart-3: oklch(0.60 0.10 290);
+  --chart-4: oklch(0.75 0.12 80);
+  --chart-5: oklch(0.65 0.22 25);
+  --sidebar: oklch(0.18 0.015 260 / 0.6);
+  --sidebar-foreground: oklch(0.95 0.005 260);
+  --sidebar-primary: oklch(0.65 0.16 250);
+  --sidebar-primary-foreground: oklch(0.95 0.005 260);
+  --sidebar-accent: oklch(0.25 0.015 260 / 0.5);
+  --sidebar-accent-foreground: oklch(0.90 0.005 260);
+  --sidebar-border: oklch(0.30 0.015 260 / 0.4);
+  --sidebar-ring: oklch(0.65 0.16 250);
+
+  --glass: oklch(0.22 0.015 260 / 0.35);
+  --glass-border: oklch(0.40 0.01 260 / 0.2);
+  --glass-highlight: oklch(0.50 0.01 260 / 0.12);
+  --glass-shadow: oklch(0.05 0.02 260 / 0.3);
+  --priority-urgent: oklch(0.65 0.24 25);
+  --priority-high: oklch(0.68 0.20 45);
+  --priority-medium: oklch(0.65 0.16 250);
+  --priority-low: oklch(0.70 0.14 170);
+  --priority-none: oklch(0.60 0.01 260);
+  --mesh-1: oklch(0.18 0.04 250);
+  --mesh-2: oklch(0.16 0.03 200);
+  --mesh-3: oklch(0.17 0.04 310);
+  --mesh-4: oklch(0.15 0.02 150);
+}
+
+@theme inline {
+  --font-sans: 'Inter', var(--font-inter), 'Noto Sans KR', var(--font-noto-sans-kr), 'Geist', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Nanum Myeongjo', var(--font-nanum), 'Georgia', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Liquid Glass Mesh Gradient Background */
+@layer base {
+  .mesh-gradient {
+    background:
+      radial-gradient(ellipse at 20% 20%, var(--mesh-1) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, var(--mesh-2) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, var(--mesh-3) 0%, transparent 50%),
+      radial-gradient(ellipse at 10% 70%, var(--mesh-4) 0%, transparent 50%),
+      var(--background);
+    background-attachment: fixed;
+  }
+}
+
+/* Glass surface utilities */
+@layer utilities {
+  .glass-surface {
+    background: var(--glass);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 0 0 0.5px var(--glass-highlight) inset,
+      0 8px 32px var(--glass-shadow);
+  }
+
+  .glass-surface-subtle {
+    background: var(--glass);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 16px var(--glass-shadow);
+  }
+
+  .glass-pill {
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 0 0 0.5px var(--glass-highlight) inset,
+      0 2px 8px var(--glass-shadow);
+  }
+
+  .squircle {
+    border-radius: var(--radius);
+    /* iOS continuous corners approximation */
+    mask-image: paint(squircle);
+  }
+}
+
+/* Smooth spring-like transitions */
+@layer utilities {
+  .transition-spring {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-duration: 500ms;
+  }
+}
+
+/* Glass shimmer effect on hover */
+@keyframes glass-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.glass-shimmer:active {
+  animation: glass-shimmer 0.6s ease-out;
+  background-image: linear-gradient(90deg,
+      transparent 0%,
+      oklch(1 0 0 / 0.08) 40%,
+      oklch(1 0 0 / 0.15) 50%,
+      oklch(1 0 0 / 0.08) 60%,
+      transparent 100%);
+  background-size: 200% 100%;
+}
