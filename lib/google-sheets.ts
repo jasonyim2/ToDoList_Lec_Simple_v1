@@ -39,17 +39,27 @@ export class GoogleSheetsService {
     private isInitialized = false;
 
     constructor(private spreadsheetId: string) {
-        // Determine the path to the service account
-        const saPath = path.join(process.cwd(), 'service-account.json');
-        if (!fs.existsSync(saPath)) {
-            throw new Error(`Service account key not found at ${saPath}`);
+        let clientEmail = process.env.GOOGLE_CLIENT_EMAIL;
+        let privateKey = process.env.GOOGLE_PRIVATE_KEY;
+
+        // Fallback to local file if environment variables are missing
+        if (!clientEmail || !privateKey) {
+            const saPath = path.join(process.cwd(), 'service-account.json');
+            if (fs.existsSync(saPath)) {
+                const saConfig = JSON.parse(fs.readFileSync(saPath, 'utf8'));
+                clientEmail = saConfig.client_email;
+                privateKey = saConfig.private_key;
+            } else {
+                throw new Error(`Missing Google Sheets credentials. Please set GOOGLE_CLIENT_EMAIL and GOOGLE_PRIVATE_KEY environment variables or provide service-account.json`);
+            }
         }
 
-        const saConfig = JSON.parse(fs.readFileSync(saPath, 'utf8'));
+        // Vercel sometimes escapes newlines in environment variables, so we replace them
+        const formattedPrivateKey = privateKey?.replace(/\\n/g, '\n');
 
         const auth = new JWT({
-            email: saConfig.client_email,
-            key: saConfig.private_key,
+            email: clientEmail,
+            key: formattedPrivateKey,
             scopes: ['https://www.googleapis.com/auth/spreadsheets'],
         });
 
