@@ -13,6 +13,7 @@ import {
   History,
   ChevronDown,
 } from "lucide-react"
+import { saveToGoogleSheet } from "@/lib/googleSheets"
 
 // ========== Types ==========
 interface Task {
@@ -165,7 +166,7 @@ export default function FranklinPlanner() {
   }, [])
 
   // Handle add task
-  const handleAddTask = useCallback(() => {
+  const handleAddTask = useCallback(async () => {
     if (!formTitle.trim()) return
     const newTask: Task = {
       id: Date.now(),
@@ -181,7 +182,41 @@ export default function FranklinPlanner() {
     setFormTitle("")
     setFormOpen(false)
     titleInputRef.current?.focus()
-  }, [formTitle, formPriority, formDate, formHour, formMinute, tasks, saveTasks])
+
+    // 구글 시트 연동
+    if (currentTab === "today") {
+      await saveToGoogleSheet("daily_tasks", {
+        task_id: newTask.id.toString(),
+        date: newTask.dueDate,
+        cutoff_date: "",
+        title: newTask.title,
+        priority: newTask.priority,
+        status: "Todo",
+        due_time: newTask.dueTime,
+        category: "",
+        created_at: newTask.createdAt,
+        updated_at: newTask.createdAt
+      })
+    } else if (currentTab === "memento") {
+      await saveToGoogleSheet("memento_logs", {
+        memento_id: newTask.id.toString(),
+        date: newTask.dueDate,
+        content: newTask.title,
+        emotion_tag: newTask.priority,
+        created_at: newTask.createdAt
+      })
+    } else if (currentTab === "long-term") {
+      await saveToGoogleSheet("long_term_goals", {
+        goal_id: newTask.id.toString(),
+        date: newTask.dueDate,
+        title: newTask.title,
+        status: "Todo",
+        is_changed: "false",
+        last_updated: newTask.createdAt,
+        created_at: newTask.createdAt
+      })
+    }
+  }, [formTitle, formPriority, formDate, formHour, formMinute, tasks, saveTasks, currentTab])
 
   const toggleTask = useCallback(
     (id: number) => {
