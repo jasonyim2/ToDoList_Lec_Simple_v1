@@ -150,33 +150,7 @@ export default function FranklinPlanner() {
       try {
         localStorage.setItem(STORAGE_KEYS[currentTab], JSON.stringify(newTasks))
 
-        // Immediate Sync for Memento and Long-Term Goals
-        if (currentTab === "memento" || currentTab === "long-term") {
-          const payload: any = { tasks: [], mementos: [], goals: [] }
-          if (currentTab === "memento") {
-            payload.mementos = newTasks.map((m) => ({
-              memento_id: String(m.id),
-              date: m.dueDate || "",
-              content: m.title,
-              created_at: m.createdAt,
-            }))
-          } else if (currentTab === "long-term") {
-            payload.goals = newTasks.map((g) => ({
-              goal_id: String(g.id),
-              date: g.dueDate || "",
-              title: g.title,
-              status: g.completed ? "Completed" : "In Progress",
-              is_changed: "false",
-              created_at: g.createdAt,
-            }))
-          }
-
-          fetch("/api/sync-sheets", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...payload, isImmediateSync: true })
-          }).catch((err) => console.error("Immediate sync failed:", err))
-        }
+        // Google Sheets Integration Removed
       } catch { /* ignore */ }
     },
     [currentTab]

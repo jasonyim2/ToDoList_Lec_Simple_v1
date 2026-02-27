@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Noto_Sans_KR, Nanum_Myeongjo } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
-import SheetSyncManager from '@/components/sheet-sync-manager'
+
 
 const inter = Inter({
   subsets: ['latin'],
@@ -64,7 +64,6 @@ export default function RootLayout({
     <html lang="ko">
       <body className={`${inter.variable} ${notoSansKr.variable} ${nanumMyeongjo.variable} font-sans antialiased`}>
         {children}
-        <SheetSyncManager />
         <Analytics />
       </body>
     </html>
